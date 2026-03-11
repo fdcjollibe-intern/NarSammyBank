@@ -25,5 +25,23 @@
     <string name="nav_transfer">Transfer</string>
     <string name="nav_settings">Settings</string>
     <string name="nav_profile">Profile</string>
+    <string name="back_home">← Back Home</string>
+    <string name="find_atms_branches">Find ATMs &amp; Branches</string>
+    <string name="find_atm">Find ATM</string>
+    <string name="find_branch">Find Branch</string>
+    <string name="location_history">Location History</string>
+    <string name="current_location">Current Location</string>
+    <string name="profile_title">Profile</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="my_cards">My Cards</string>
+    <string name="beneficiaries">Beneficiaries</string>
+    <string name="statements">Statements</string>
+    <string name="help_support">Help &amp; Support</string>
+    <string name="transfers_title">Transfers</string>
+    <string name="transfer_to_bank">Transfer to Bank</string>
+    <string name="transfer_to_wallet">Transfer to E-Wallet</string>
+    <string name="transfer_to_contact">Transfer to Contact</string>
+    <string name="bill_payment">Bill Payment</string>
+    <string name="request_money">Request Money</string>
 </resources>
 

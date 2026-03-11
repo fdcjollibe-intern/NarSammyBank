@@ -6,15 +6,12 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.apollo.narsammybank.MainActivity
 import com.apollo.narsammybank.R
 import com.apollo.narsammybank.databinding.FragmentHomeBinding
 import android.widget.Toast
 
 
-/**
- * HomeFragment displays the main banking dashboard
- * Follows MVVM architecture pattern
- */
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
@@ -71,42 +68,39 @@ class HomeFragment : Fragment() {
         }
     }
 
-    /**
-     * Set up click listeners for UI elements
-     */
     private fun setupClickListeners() {
         // Add Money Button
         binding.btnAddMoney.setOnClickListener {
-            showMessage("Add Money clicked")
-            viewModel.addMoney(0.0)
+            showMessage("Add Money - Transfer Money Feature")
+            (activity as? MainActivity)?.replaceFragment(
+                com.apollo.narsammybank.ui.transfers.TransfersFragment.newInstance()
+            )
         }
 
         // Hide/Show Balance Toggle
         binding.ivHideBalance.setOnClickListener {
             viewModel.toggleBalanceVisibility()
+            showMessage("Balance toggled")
         }
 
         // New Card Button
         binding.tvNewCard.setOnClickListener {
-            showMessage("New Card clicked")
+            showMessage("New Card - Coming Soon")
         }
 
         // Card Details Button
         binding.btnDetails.setOnClickListener {
-            showMessage("Card Details clicked")
-            viewModel.onCardDetailsClick()
+            showMessage("View Card Details")
         }
 
         // See All Transactions
         binding.tvSeeAll.setOnClickListener {
-            showMessage("See All Transactions clicked")
-            viewModel.onSeeAllTransactionsClick()
+            showMessage("See All Transactions")
         }
 
         // Transaction Card Click
         binding.cardTransaction.setOnClickListener {
-            showMessage("Transaction Details clicked")
-            viewModel.onTransactionClick()
+            showMessage("Transaction Details")
         }
 
         // Notification Icon
@@ -114,27 +108,38 @@ class HomeFragment : Fragment() {
             showMessage("Notifications clicked")
         }
 
-        // Bottom Navigation
+        // Bottom Navigation - Navigate between fragments
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> {
-                    // Already on home
-                    true
+                    true // Already on home
                 }
                 R.id.nav_map -> {
-                    showMessage("Map clicked")
+                    (activity as? MainActivity)?.replaceFragment(
+                        com.apollo.narsammybank.ui.map.MapFragment.newInstance(),
+                        addToBackStack = false
+                    )
                     true
                 }
                 R.id.nav_transfer -> {
-                    showMessage("Transfer clicked")
+                    (activity as? MainActivity)?.replaceFragment(
+                        com.apollo.narsammybank.ui.transfers.TransfersFragment.newInstance(),
+                        addToBackStack = false
+                    )
                     true
                 }
                 R.id.nav_settings -> {
-                    showMessage("Settings clicked")
+                    (activity as? MainActivity)?.replaceFragment(
+                        com.apollo.narsammybank.ui.settings.SettingsFragment.newInstance(),
+                        addToBackStack = false
+                    )
                     true
                 }
                 R.id.nav_profile -> {
-                    showMessage("Profile clicked")
+                    (activity as? MainActivity)?.replaceFragment(
+                        com.apollo.narsammybank.ui.profile.ProfileFragment.newInstance(),
+                        addToBackStack = false
+                    )
                     true
                 }
                 else -> false
@@ -156,9 +161,6 @@ class HomeFragment : Fragment() {
     }
 
     companion object {
-        /**
-         * Factory method to create a new instance of HomeFragment
-         */
         fun newInstance(): HomeFragment {
             return HomeFragment()
         }

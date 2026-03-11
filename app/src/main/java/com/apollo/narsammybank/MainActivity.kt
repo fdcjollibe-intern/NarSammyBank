@@ -11,6 +11,7 @@ import com.apollo.narsammybank.ui.home.HomeFragment
 
 /**
  * MainActivity acts as a Fragment container/controller
+ * Demonstrates Fragment REPLACE operation for screen navigation
  * Follows Single Activity Architecture with multiple Fragments
  */
 class MainActivity : AppCompatActivity() {
@@ -31,42 +32,31 @@ class MainActivity : AppCompatActivity() {
 
         // Load HomeFragment if this is the first creation
         if (savedInstanceState == null) {
-            loadFragment(HomeFragment.newInstance())
+            addFragment(HomeFragment.newInstance())
         }
     }
 
     /**
-     * Load a fragment into the container
-     * Demonstrates adding fragments using FragmentManager
+     * ADD - Adds the initial fragment to the container
      */
-    private fun loadFragment(fragment: Fragment) {
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, fragment)
-            .commit()
-    }
-
-    /**
-     * Add a fragment to the back stack
-     * Demonstrates fragment transaction with back stack
-     */
-    fun addFragment(fragment: Fragment, addToBackStack: Boolean = true) {
-        val transaction = supportFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, fragment)
-        
-        if (addToBackStack) {
-            transaction.addToBackStack(null)
+    private fun addFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction().apply {
+            add(R.id.fragment_container, fragment)
+            commit()
         }
-        
-        transaction.commit()
     }
 
     /**
-     * Remove current fragment from back stack
-     * Demonstrates removing fragments
+     * REPLACE - Replaces current fragment with a new one
+     * Used for navigating between different screens
      */
-    fun removeCurrentFragment() {
-        if (supportFragmentManager.backStackEntryCount > 0) {
-            supportFragmentManager.popBackStack()
+    fun replaceFragment(fragment: Fragment, addToBackStack: Boolean = true) {
+        supportFragmentManager.beginTransaction().apply {
+            replace(R.id.fragment_container, fragment)
+            if (addToBackStack) {
+                addToBackStack(null)
+            }
+            commit()
         }
     }
 

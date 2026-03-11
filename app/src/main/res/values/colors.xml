@@ -10,5 +10,8 @@
     <color name="cashback_green">#D4FF80</color>
     <color name="balance_card_background">#FFFFFF</color>
     <color name="button_black">#1A1A1A</color>
+    <!-- Added missing colors used by new fragment layouts -->
+    <color name="card_background">#FFFFFFFF</color>
+    <color name="error">#D32F2F</color>
 </resources>
 
