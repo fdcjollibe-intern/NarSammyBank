@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="background">#F5F5F5</color>
+    <color name="card_green">#C8FF4F</color>
+    <color name="card_dark">#1A1A1A</color>
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#999999</color>
+    <color name="cashback_green">#D4FF80</color>
+    <color name="balance_card_background">#FFFFFF</color>
+    <color name="button_black">#1A1A1A</color>
+</resources>
+
